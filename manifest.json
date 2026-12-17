@@ -8,5 +8,29 @@
   "short_name": "Game Shop",
   "start_url": "/APK-Game-Shop/",
   "theme_color": "#ffffff",
-  "lang": "my"
+  "lang": "my",
+}{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "APK Game Shop",
+  "orientation": "portrait",
+  "scope": "/APK-Game-Shop/",
+  "short_name": "Game Shop",
+  "start_url": "/APK-Game-Shop/",
+  "theme_color": "#ffffff",
+  "lang": "my",
+  "icons": [
+    {
+      "src": "/APK-Game-Shop/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/APK-Game-Shop/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
+
