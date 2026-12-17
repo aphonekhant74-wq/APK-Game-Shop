@@ -9,17 +9,6 @@
   "start_url": "/APK-Game-Shop/",
   "theme_color": "#ffffff",
   "lang": "my",
-}{
-  "background_color": "#ffffff",
-  "dir": "ltr",
-  "display": "standalone",
-  "name": "APK Game Shop",
-  "orientation": "portrait",
-  "scope": "/APK-Game-Shop/",
-  "short_name": "Game Shop",
-  "start_url": "/APK-Game-Shop/",
-  "theme_color": "#ffffff",
-  "lang": "my",
   "icons": [
     {
       "src": "/APK-Game-Shop/icon-192.png",
@@ -33,4 +22,3 @@
     }
   ]
 }
-
