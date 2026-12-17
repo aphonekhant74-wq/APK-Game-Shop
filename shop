@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game & Digital Top-Up Shop</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #090d16;
+      color: #f8fafc;
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+    }
+    .shop {
+      width: 100%;
+      max-width: 440px;
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+    }
+    h3 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      color: #38bdf8;
+    }
+    .section {
+      margin-bottom: 14px;
+    }
+    .label {
+      display: block;
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+    .game-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .tab-btn {
+      padding: 9px 6px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #fff;
+    }
+    .group-title {
+      font-size: 12px;
+      font-weight: bold;
+      color: #93c5fd;
+      margin: 10px 0 6px;
+    }
+    .packages {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .pkg {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 10px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .pkg.selected {
+      border-color: #facc15;
+      background: rgba(250, 204, 21, 0.12);
+    }
+    .pkg-amount {
+      font-weight: bold;
+      font-size: 13px;
+      color: #facc15;
+      line-height: 1.3;
+    }
+    .pkg-price {
+      font-size: 13px;
+      color: #4ade80;
+      margin-top: 4px;
+      font-weight: bold;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0b1120;
+      color: #fff;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .row-2 {
+      display: flex;
+      gap: 8px;
+    }
+    .summary {
+      background: #0b1120;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      gap: 10px;
+    }
+    .total {
+      font-size: 16px;
+      font-weight: bold;
+      color: #4ade80;
+      border-top: 1px solid #1e293b;
+      padding-top: 8px;
+      margin-top: 6px;
+    }
+    .btn-order {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #16a34a, #22c55e);
+      color: #fff;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-order:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .msg {
+      min-height: 20px;
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #facc15;
+      text-align: center;
+      word-break: break-word;
+    }
+    .orders {
+      margin-top: 14px;
+      background: #0b1120;
+      border-radius: 12px;
+      padding: 10px;
+      max-height: 130px;
+      overflow-y: auto;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="shop">
+    <h3>💎 Game & Digital Top-Up Shop</h3>
+
+    <div class="section">
+      <span class="label">၁။ Category / ဂိမ်း ရွေးချယ်ပါ</span>
+      <div class="game-tabs">
+        <button type="button" class="tab-btn active" id="tab-uc" onclick="setCategory('uc')">PUBG UC</button>
+        <button type="button" class="tab-btn" id="tab-dm" onclick="setCategory('dm')">MLBB Diamonds</button>
+        <button type="button" class="tab-btn" id="tab-hok" onclick="setCategory('hok')">Honor of Kings</button>
+        <button type="button" class="tab-btn" id="tab-mcgg" onclick="setCategory('mcgg')">Magic Chess</button>
+        <button type="button" class="tab-btn" id="tab-ff" onclick="setCategory('ff')">Free Fire</button>
+        <button type="button" class="tab-btn" id="tab-rbx" onclick="setCategory('rbx')">Roblox</button>
+        <button type="button" class="tab-btn" id="tab-coc" onclick="setCategory('coc')">Clash of Clans</button>
+        <button type="button" class="tab-btn" id="tab-tg" onclick="setCategory('tg')">TG & CapCut</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <span class="label">၂။ Package ရွေးပါ</span>
+      <div id="pkgContainer"></div>
+    </div>
+
+    <div class="section">
+      <span class="label">၃။ Player ID / Account & ငွေပေးချေမှု</span>
+      <div class="row-2">
+        <input type="text" id="playerId" placeholder="Player ID / Username / Email" />
+        <input type="text" id="zoneId" placeholder="Server / Zone (ရှိရင်)" />
+      </div>
+      <input type="text" id="slipRef" placeholder="ငွေလွှဲ Slip / Transaction နောက်ဆုံးဂဏန်း" />
+      <select id="payMethod">
+        <option value="KBZPay">KBZPay</option>
+        <option value="WavePay">WavePay</option>
+        <option value="AYA Pay">AYA Pay</option>
+      </select>
+    </div>
+
+    <div class="summary">
+      <div class="summary-line">
+        <span>ရွေးထားသော Package:</span>
+        <strong id="sumPkg">-</strong>
+      </div>
+      <div class="summary-line total">
+        <span>ကျသင့်ငွေ:</span>
+        <span id="sumPrice">0 Ks</span>
+      </div>
+    </div>
+
+    <button type="button" class="btn-order" id="btnOrder" onclick="submitOrder()">မှာယူမှု တင်မည်</button>
+    <div class="msg" id="msg"></div>
+
+    <div class="orders" id="orders">
+      <div style="color:#94a3b8;">မှာယူမှု မှတ်တမ်းများ ဒီမှာပေါ်ပါမယ်။</div>
+    </div>
+  </div>
+
+  <script>
+    const BOT_TOKEN = "9198616202:AAHf1l7VcyN_UhtmaosgLzJcKGyMikA-79g";
+    const CHAT_ID = "8818602284";
+
+    const catalog = {
+      uc: [
+        {
+          group: "Packs & Prime",
+          items: [
+            { name: "First Purchase Pack", price: 6700 },
+            { name: "Upgradable Materials Pack", price: 18200 },
+            { name: "Mythic Emblem Pack", price: 26600 },
+            { name: "Weekly Mythic Emblem Value Pack", price: 16100 },
+            { name: "Prime (1 Month)", price: 6600 },
+            { name: "Prime Plus (1 Month)", price: 52800 }
+          ]
+        },
+        {
+          group: "UC",
+          items: [
+            { name: "UC 60", price: 5600 },
+            { name: "UC 325", price: 25800 },
+            { name: "UC 660", price: 51000 },
+            { name: "UC 1800", price: 127900 },
+            { name: "UC 3850", price: 255400 },
+            { name: "UC 8100", price: 514000 }
+          ]
+        }
+      ],
+      dm: [
+        {
+          group: "Pass",
+          items: [
+            { name: "Weekly Pass", price: 8500 }
+          ]
+        },
+        {
+          group: "First Recharge (2x)",
+          items: [
+            { name: "50+50 Diamonds", price: 4900 },
+            { name: "150+150 Diamonds", price: 13500 },
+            { name: "250+250 Diamonds", price: 21500 },
+            { name: "500+500 Diamonds", price: 43300 }
+          ]
+        },
+        {
+          group: "Normal Diamonds",
+          items: [
+            { name: "Dia 86", price: 7200 },
+            { name: "Dia 172", price: 13800 },
+            { name: "Dia 257", price: 20000 },
+            { name: "Dia 343", price: 27900 },
+            { name: "Dia 429", price: 34500 },
+            { name: "Dia 514", price: 41800 },
+            { name: "Dia 600", price: 48800 },
+            { name: "Dia 706", price: 52500 },
+            { name: "Dia 878", price: 67900 }
+          ]
+        }
+      ],
+      hok: [
+        {
+          group: "Honor of Kings (HOK)",
+          items: [
+            { name: "HOK Weekly Pass", price: 6500 },
+            { name: "HOK Weekly Card Plus", price: 17600 },
+            { name: "HOK 80 Tokens", price: 5800 },
+            { name: "HOK 240 Tokens", price: 15300 },
+            { name: "HOK 400 Tokens", price: 25000 },
+            { name: "HOK 560 Tokens", price: 35200 },
+            { name: "HOK 830 Tokens", price: 49200 },
+            { name: "HOK 1245 Tokens", price: 74000 },
+            { name: "HOK 2508 Tokens", price: 147100 },
+            { name: "HOK 4180 Tokens", price: 242600 },
+            { name: "HOK 8360 Tokens", price: 489500 }
+          ]
+        }
+      ],
+      mcgg: [
+        {
+          group: "Diamond",
+          items: [
+            { name: "MCGG 86 Diamonds", price: 7000 },
+            { name: "MCGG 172 Diamonds", price: 13000 },
+            { name: "MCGG 257 Diamonds", price: 18900 },
+            { name: "MCGG 344 Diamonds", price: 24900 },
+            { name: "MCGG 516 Diamonds", price: 36900 },
+            { name: "MCGG 706 Diamonds", price: 48900 },
+            { name: "MCGG 1346 Diamonds", price: 90700 },
+            { name: "MCGG 1825 Diamonds", price: 120600 },
+            { name: "MCGG 2195 Diamonds", price: 144600 },
+            { name: "MCGG 3688 Diamonds", price: 240300 }
+          ]
+        },
+        {
+          group: "Package",
+          items: [
+            { name: "MCGG wp (Weekly Pass)", price: 10400 }
+          ]
+        },
+        {
+          group: "Double",
+          items: [
+            { name: "MCGG Double 50", price: 4800 },
+            { name: "MCGG Double 150", price: 12500 },
+            { name: "MCGG Double 250", price: 20100 },
+            { name: "MCGG Double 500", price: 39300 }
+          ]
+        }
+      ],
+      ff: [
+        {
+          group: "Memberships & Diamonds",
+          items: [
+            { name: "FF Weekly Lite", price: 3600 },
+            { name: "FF Weekly Membership", price: 10600 },
+            { name: "FF Monthly Membership", price: 48400 },
+            { name: "FF 100 + 10", price: 5800 },
+            { name: "FF 310 + 31", price: 18400 },
+            { name: "FF 341", price: 15500 },
+            { name: "FF 530 + 53", price: 30500 },
+            { name: "FF 572", price: 24900 },
+            { name: "FF 1080 + 108", price: 60400 },
+            { name: "FF 1166", price: 49500 },
+            { name: "FF 2200 + 210", price: 118600 },
+            { name: "FF 2398", price: 97000 },
+            { name: "FF 6160", price: 236600 }
+          ]
+        },
+        {
+          group: "Evo Access & Bundles",
+          items: [
+            { name: "Evo Access 3D", price: 3700 },
+            { name: "Evo Access 7D", price: 5500 },
+            { name: "Evo Access 30D", price: 13500 },
+            { name: "Level Up Package (Level 6)", price: 2900 },
+            { name: "Level Up Package (Level 10)", price: 4200 },
+            { name: "Level Up Package (Level 15)", price: 4200 },
+            { name: "Level Up Package (Level 20)", price: 4300 },
+            { name: "Level Up Package (Level 25)", price: 4300 },
+            { name: "Level Up Package (Level 30)", price: 5700 },
+            { name: "Newbie Bundle", price: 2400 }
+          ]
+        }
+      ],
+      rbx: [
+        {
+          group: "Roblox",
+          items: [
+            { name: "Robux 40", price: 4300 },
+            { name: "Robux 80", price: 7600 },
+            { name: "Robux 240", price: 20800 },
+            { name: "Robux 400", price: 33500 },
+            { name: "Robux 800", price: 66000 },
+            { name: "Robux 1000", price: 82000 }
+          ]
+        }
+      ],
+      coc: [
+        {
+          group: "Gems",
+          items: [
+            { name: "80 Gems", price: 4500 },
+            { name: "160 Gems", price: 8000 },
+            { name: "240 Gems", price: 11500 },
+            { name: "500 Gems", price: 20000 },
+            { name: "1200 Gems", price: 34000 },
+            { name: "2500 Gems", price: 66000 },
+            { name: "6500 Gems", price: 181000 }
+          ]
+        },
+        {
+          group: "Gold Pass",
+          items: [
+            { name: "Gold Pass 0.5$ (1300mmk)", price: 5000 },
+            { name: "Gold Pass 1.49$ (3700mmk)", price: 11000 },
+            { name: "Gold Pass 2.99$ (7500mmk)", price: 21000 },
+            { name: "Gold Pass 3.99$ (10000mmk)", price: 27000 },
+            { name: "Gold Pass 4.99$ (13500mmk)", price: 33000 },
+            { name: "Gold Pass 6.99$ (17500mmk)", price: 46000 }
+          ]
+        }
+      ],
+      tg: [
+        {
+          group: "Telegram Premium",
+          items: [
+            { name: "TG Premium - 3 Months", price: 75000 },
+            { name: "TG Premium - 6 Months", price: 100000 },
+            { name: "TG Premium - 1 Year", price: 180500 }
+          ]
+        },
+        {
+          group: "Telegram Star",
+          items: [
+            { name: "Star 50", price: 6700 },
+            { name: "Star 100", price: 11500 },
+            { name: "Star 150", price: 16500 },
+            { name: "Star 250", price: 26000 },
+            { name: "Star 500", price: 49000 },
+            { name: "Star 1000", price: 97000 }
+          ]
+        },
+        {
+          group: "CapCut Pro",
+          items: [
+            { name: "CapCut Pro - 1 Month", price: 18000 }
+          ]
+        }
+      ]
+    };
+
+    const tabKeys = ["uc", "dm", "hok", "mcgg", "ff", "rbx", "coc", "tg"];
+    let currentCategory = "uc";
+    let selectedPkg = catalog.uc[0].items[0];
+
+    function setCategory(cat) {
+      if (!catalog[cat]) return;
+      currentCategory = cat;
+      selectedPkg = catalog[cat][0].items[0];
+      tabKeys.forEach((k) => {
+        const btn = document.getElementById("tab-" + k);
+        if (btn) btn.classList.toggle("active", k === cat);
+      });
+      renderPackages();
+      updateSummary();
+    }
+
+    function renderPackages() {
+      const container = document.getElementById("pkgContainer");
+      container.innerHTML = "";
+
+      catalog[currentCategory].forEach((grp) => {
+        const title = document.createElement("div");
+        title.className = "group-title";
+        title.innerText = grp.group;
+        container.appendChild(title);
+
+        const grid = document.createElement("div");
+        grid.className = "packages";
+
+        grp.items.forEach((p) => {
+          const div = document.createElement("div");
+          div.className = "pkg" + (p === selectedPkg ? " selected" : "");
+          div.innerHTML =
+            '<div class="pkg-amount">' + p.name + "</div>" +
+            '<div class="pkg-price">' + p.price.toLocaleString() + " Ks</div>";
+          div.onclick = () => {
+            selectedPkg = p;
+            renderPackages();
+            updateSummary();
+          };
+          grid.appendChild(div);
+        });
+
+        container.appendChild(grid);
+      });
+    }
+
+    function updateSummary() {
+      document.getElementById("sumPkg").innerText = selectedPkg ? selectedPkg.name : "-";
+      document.getElementById("sumPrice").innerText = selectedPkg ? selectedPkg.price.toLocaleString() + " Ks" : "0 Ks";
+    }
+
+    async function sendTelegramAlert(messageText) {
+      const url = "https://api.telegram.org/bot" + BOT_TOKEN + "/sendMessage";
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: CHAT_ID,
+          text: messageText
+        })
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.description || ("HTTP " + response.status));
+      }
+      return true;
+    }
+
+    async function submitOrder() {
+      const pid = document.getElementById("playerId").value.trim();
+      const zid = document.getElementById("zoneId").value.trim();
+      const slip = document.getElementById("slipRef").value.trim();
+      const pay = document.getElementById("payMethod").value;
+      const msgEl = document.getElementById("msg");
+      const btnEl = document.getElementById("btnOrder");
+
+      if (!pid) {
+        msgEl.innerText = "Player ID / Username / Email ထည့်ပေးပါ။";
+        return;
+      }
+
+      const idText = zid ? (pid + " (" + zid + ")") : pid;
+      const priceText = selectedPkg.price.toLocaleString() + " Ks";
+      const timeText = new Date().toLocaleString();
+
+      const tgMessage = [
+        "🛒 NEW TOP-UP ORDER",
+        "📦 Package: " + selectedPkg.name,
+        "💰 Price: " + priceText,
+        "🎮 Player/Account: " + idText,
+        "💳 Payment: " + pay,
+        "🧾 Slip/Ref: " + (slip || "မထည့်ထားပါ"),
+        "🕒 Time: " + timeText
+      ].join("\n");
+
+      btnEl.disabled = true;
+      msgEl.innerText = "Telegram ဆီ ပို့နေပါတယ်...";
+
+      try {
+        await sendTelegramAlert(tgMessage);
+
+        const ordersBox = document.getElementById("orders");
+        if (ordersBox.innerText.includes("ဒီမှာပေါ်ပါမယ်")) {
+          ordersBox.innerHTML = "";
+        }
+        const orderLine = "✅ <strong>" + selectedPkg.name + "</strong> → ID: <code>" + idText + "</code> | " + priceText + " [" + pay + "]";
+        ordersBox.innerHTML = "<div>" + orderLine + "</div>" + ordersBox.innerHTML;
+        msgEl.innerText = "မှာယူမှု တင်ပြီးပါပြီ! Telegram မှာ စစ်ကြည့်ပါ။";
+
+        document.getElementById("playerId").value = "";
+        document.getElementById("zoneId").value = "";
+        document.getElementById("slipRef").value = "";
+      } catch (err) {
+        msgEl.innerText = "Error: " + err.message;
+      } finally {
+        btnEl.disabled = false;
+      }
+    }
+
+    renderPackages();
+    updateSummary();
+  </script>
+</body>
+</html>
